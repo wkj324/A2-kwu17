@@ -1,0 +1,369 @@
+
+====================================================================================
+PROG2004 Assessment 2 - theme park attraction and visitor management backbone
+====================================================================================
+
+====================================================================================
+PART 1 - Modelling the park's people
+====================================================================================
+Staff objects:
+   Staff   S01 | Sam Patel      | age 34 | role: Ride Operator
+   Staff   S02 | Nora Chen      | age 41 | role: Safety Inspector
+Visitor objects:
+   Visitor V01 | Alice Moreau   | age 28 | ticket: Season Pass
+   Visitor V02 | Ben Okafor     | age 19 | ticket: Day Pass   <- ticket type supplied by the default constructor
+   Visitor V03 | Chloe Tanaka   | age 35 | ticket: Day Pass
+Identity check: alice.equals(sameIdentifier) = true, equal hash codes = true (same identifier, different ticket)
+Visitors in arrival order (3):
+   Visitor V01 | Alice Moreau   | age 28 | ticket: Season Pass
+   Visitor V02 | Ben Okafor     | age 19 | ticket: Day Pass
+   Visitor V03 | Chloe Tanaka   | age 35 | ticket: Day Pass
+Visitors ordered by age, youngest first (Visitor implements Comparable):
+   Visitor V02 | Ben Okafor     | age 19 | ticket: Day Pass
+   Visitor V01 | Alice Moreau   | age 28 | ticket: Season Pass
+   Visitor V03 | Chloe Tanaka   | age 35 | ticket: Day Pass
+Visitors ordered by age, oldest first (Collections.reverseOrder):
+   Visitor V03 | Chloe Tanaka   | age 35 | ticket: Day Pass
+   Visitor V01 | Alice Moreau   | age 28 | ticket: Season Pass
+   Visitor V02 | Ben Okafor     | age 19 | ticket: Day Pass
+
+====================================================================================
+PART 2 - Modelling the park's attractions (and one inspectable facility)
+====================================================================================
+Created:
+   Ride  R01 | Thunder Loop           | seats/cycle  4 | operator: none         | cycles 0 | waiting 0 | served 0
+   Show  SH01 | Starlight Stunt Show   | seats/cycle 30 | operator: none         | cycles 0 | waiting 0 | served 0
+   Toilet F01 | Main Plaza Toilet      | 0 inspection(s) completed, last outcome: no inspection recorded
+Operator Sam Patel [S01] assigned to Ride R01 (Thunder Loop)
+Operator Rita Gomez [S03] assigned to Show SH01 (Starlight Stunt Show)
+Operator Rita Gomez removed from Show SH01 (Starlight Stunt Show)
+Operator Rita Gomez [S03] assigned to Show SH01 (Starlight Stunt Show)
+Mia Wong joined the line at Ride R01 (Thunder Loop) (position 1 in the queue)
+Inspection state before the check: 0 inspection(s) completed, last outcome: no inspection recorded
+Nora Chen (Safety Inspector) starts inspecting Thunder Loop [R01]
+   Thunder Loop is now CLOSED for inspection by Nora Chen
+Ride closed for inspection? true
+Cycle requested at Ride R01 (Thunder Loop)
+   REFUSED - Ride R01 (Thunder Loop) did not run because it is closed for inspection
+   Thunder Loop is OPEN again
+Inspection outcome for Thunder Loop: PASSED | 1 inspection(s) completed, last outcome: PASSED by Nora Chen
+Ride closed for inspection? false
+Cycle requested at Ride R01 (Thunder Loop)
+   Ride R01 (Thunder Loop) takes Mia Wong [V10] from the front of the line
+   served: Mia Wong [V10] - record 1 in the history of Ride R01 (Thunder Loop)
+   cycle complete at Ride R01 (Thunder Loop) - 1 visitor(s) admitted, 0 still waiting, cycles run today: 1
+Nora Chen (Safety Inspector) starts inspecting Main Plaza Toilet [F01]
+   Main Plaza Toilet is now CLOSED for inspection by Nora Chen
+   Main Plaza Toilet is OPEN again
+Inspection outcome for Main Plaza Toilet: PASSED | 1 inspection(s) completed, last outcome: PASSED by Nora Chen
+Facility after the inspection: Toilet F01 | Main Plaza Toilet      | 1 inspection(s) completed, last outcome: PASSED by Nora Chen
+A show cannot be inspected: Show does not implement Inspectable, so a Show object
+cannot even be passed to Staff.startInspection.
+
+====================================================================================
+PART 3 - The waiting line
+====================================================================================
+The line starts empty:
+Waiting line at Ride R02 (Sky Wheel) (0 waiting):
+   (empty)
+Ava Singh joined the line at Ride R02 (Sky Wheel) (position 1 in the queue)
+Leo Fischer joined the line at Ride R02 (Sky Wheel) (position 2 in the queue)
+Nina Costa joined the line at Ride R02 (Sky Wheel) (position 3 in the queue)
+Omar Haddad joined the line at Ride R02 (Sky Wheel) (position 4 in the queue)
+The line after four visitors joined, in arrival order:
+Waiting line at Ride R02 (Sky Wheel) (4 waiting):
+   1. Visitor V20 | Ava Singh      | age 30 | ticket: Day Pass
+   2. Visitor V21 | Leo Fischer    | age 24 | ticket: Season Pass
+   3. Visitor V22 | Nina Costa     | age 47 | ticket: Day Pass
+   4. Visitor V23 | Omar Haddad    | age 15 | ticket: Day Pass
+Ava Singh left the line at Ride R02 (Sky Wheel) and is next to be served
+Removed the next visitor to be served: Ava Singh
+The line after that removal:
+Waiting line at Ride R02 (Sky Wheel) (3 waiting):
+   1. Visitor V21 | Leo Fischer    | age 24 | ticket: Season Pass
+   2. Visitor V22 | Nina Costa     | age 47 | ticket: Day Pass
+   3. Visitor V23 | Omar Haddad    | age 15 | ticket: Day Pass
+Removing the remaining visitors, then one attempt too many:
+Leo Fischer left the line at Ride R02 (Sky Wheel) and is next to be served
+Nina Costa left the line at Ride R02 (Sky Wheel) and is next to be served
+Omar Haddad left the line at Ride R02 (Sky Wheel) and is next to be served
+Waiting line at Ride R02 (Sky Wheel) (0 waiting):
+   (empty)
+
+====================================================================================
+PART 4 - The visit history
+====================================================================================
+Operator Sam Patel [S01] assigned to Ride R03 (Comet Coaster)
+Alice Moreau joined the line at Ride R03 (Comet Coaster) (position 1 in the queue)
+Ben Okafor joined the line at Ride R03 (Comet Coaster) (position 2 in the queue)
+Chloe Tanaka joined the line at Ride R03 (Comet Coaster) (position 3 in the queue)
+Diego Ruiz joined the line at Ride R03 (Comet Coaster) (position 4 in the queue)
+Ella Novak joined the line at Ride R03 (Comet Coaster) (position 5 in the queue)
+Cycle requested at Ride R03 (Comet Coaster)
+   Ride R03 (Comet Coaster) takes Alice Moreau [V01] from the front of the line
+   served: Alice Moreau [V01] - record 1 in the history of Ride R03 (Comet Coaster)
+   Ride R03 (Comet Coaster) takes Ben Okafor [V02] from the front of the line
+   served: Ben Okafor [V02] - record 2 in the history of Ride R03 (Comet Coaster)
+   cycle complete at Ride R03 (Comet Coaster) - 2 visitor(s) admitted, 3 still waiting, cycles run today: 1
+Cycle requested at Ride R03 (Comet Coaster)
+   Ride R03 (Comet Coaster) takes Chloe Tanaka [V03] from the front of the line
+   served: Chloe Tanaka [V03] - record 3 in the history of Ride R03 (Comet Coaster)
+   Ride R03 (Comet Coaster) takes Diego Ruiz [V04] from the front of the line
+   served: Diego Ruiz [V04] - record 4 in the history of Ride R03 (Comet Coaster)
+   cycle complete at Ride R03 (Comet Coaster) - 2 visitor(s) admitted, 1 still waiting, cycles run today: 2
+Has the coaster served Alice? true
+Has it served Alice's identifier again? true (equality is based on the identifier, not the ticket)
+Has it served a visitor who never rode? false
+Number of visitors in the history: 4
+Visit history of Ride R03 (Comet Coaster) in service order (4 records):
+   1. Visitor V01 | Alice Moreau   | age 28 | ticket: Season Pass
+   2. Visitor V02 | Ben Okafor     | age 19 | ticket: Day Pass
+   3. Visitor V03 | Chloe Tanaka   | age 35 | ticket: Day Pass
+   4. Visitor V04 | Diego Ruiz     | age 19 | ticket: Day Pass
+Visit history of Ride R03 (Comet Coaster) ordered by age (natural ordering):
+   Visitor V02 | Ben Okafor     | age 19 | ticket: Day Pass
+   Visitor V04 | Diego Ruiz     | age 19 | ticket: Day Pass
+   Visitor V01 | Alice Moreau   | age 28 | ticket: Season Pass
+   Visitor V03 | Chloe Tanaka   | age 35 | ticket: Day Pass
+Visit history of Ride R03 (Comet Coaster) ordered by name, then ticket type:
+   Visitor V01 | Alice Moreau   | age 28 | ticket: Season Pass
+   Visitor V02 | Ben Okafor     | age 19 | ticket: Day Pass
+   Visitor V03 | Chloe Tanaka   | age 35 | ticket: Day Pass
+   Visitor V04 | Diego Ruiz     | age 19 | ticket: Day Pass
+
+====================================================================================
+PART 5 - Operating an attraction
+====================================================================================
+Case 1 - a ride with no operator:
+Cycle requested at Ride R04 (Loop Coaster)
+   REFUSED - Ride R04 (Loop Coaster) did not run because no operator has been assigned
+Operator Sam Patel [S01] assigned to Ride R04 (Loop Coaster)
+Case 2 - a ride with an operator but an empty queue:
+Cycle requested at Ride R04 (Loop Coaster)
+   REFUSED - Ride R04 (Loop Coaster) did not run because nobody is waiting in the queue
+Alice Moreau joined the line at Ride R04 (Loop Coaster) (position 1 in the queue)
+Ben Okafor joined the line at Ride R04 (Loop Coaster) (position 2 in the queue)
+Chloe Tanaka joined the line at Ride R04 (Loop Coaster) (position 3 in the queue)
+Diego Ruiz joined the line at Ride R04 (Loop Coaster) (position 4 in the queue)
+Ella Novak joined the line at Ride R04 (Loop Coaster) (position 5 in the queue)
+Case 3 - five visitors waiting, two seats per cycle:
+Cycle requested at Ride R04 (Loop Coaster)
+   Ride R04 (Loop Coaster) takes Alice Moreau [V01] from the front of the line
+   served: Alice Moreau [V01] - record 1 in the history of Ride R04 (Loop Coaster)
+   Ride R04 (Loop Coaster) takes Ben Okafor [V02] from the front of the line
+   served: Ben Okafor [V02] - record 2 in the history of Ride R04 (Loop Coaster)
+   cycle complete at Ride R04 (Loop Coaster) - 2 visitor(s) admitted, 3 still waiting, cycles run today: 1
+Cycle requested at Ride R04 (Loop Coaster)
+   Ride R04 (Loop Coaster) takes Chloe Tanaka [V03] from the front of the line
+   served: Chloe Tanaka [V03] - record 3 in the history of Ride R04 (Loop Coaster)
+   Ride R04 (Loop Coaster) takes Diego Ruiz [V04] from the front of the line
+   served: Diego Ruiz [V04] - record 4 in the history of Ride R04 (Loop Coaster)
+   cycle complete at Ride R04 (Loop Coaster) - 2 visitor(s) admitted, 1 still waiting, cycles run today: 2
+Cycle requested at Ride R04 (Loop Coaster)
+   Ride R04 (Loop Coaster) takes Ella Novak [V05] from the front of the line
+   served: Ella Novak [V05] - record 5 in the history of Ride R04 (Loop Coaster)
+   cycle complete at Ride R04 (Loop Coaster) - 1 visitor(s) admitted, 0 still waiting, cycles run today: 3
+Waiting line after three cycles: 0 visitor(s)
+Ride cycles run: 3, history size: 5
+Case 4 - a ride closed for inspection:
+Nora Chen (Safety Inspector) starts inspecting Loop Coaster [R04]
+   Loop Coaster is now CLOSED for inspection by Nora Chen
+Cycle requested at Ride R04 (Loop Coaster)
+   REFUSED - Ride R04 (Loop Coaster) did not run because it is closed for inspection
+   Loop Coaster is OPEN again
+Inspection outcome for Loop Coaster: PASSED | 1 inspection(s) completed, last outcome: PASSED by Nora Chen
+Cycle count did not change while the ride was closed: 3 -> 3
+Case 5 - a show with an operator and nobody waiting:
+Operator Rita Gomez [S03] assigned to Show SH02 (Starlight Stunt Show)
+Cycle requested at Show SH02 (Starlight Stunt Show)
+   cycle complete at Show SH02 (Starlight Stunt Show) - 0 visitor(s) admitted, 0 still waiting, cycles run today: 1
+Show cycles before = 0, after = 1 (an empty performance still counts as a cycle)
+Case 6 - a show with no operator:
+Operator Rita Gomez removed from Show SH02 (Starlight Stunt Show)
+Cycle requested at Show SH02 (Starlight Stunt Show)
+   REFUSED - Show SH02 (Starlight Stunt Show) did not run because no operator has been assigned
+Operator Rita Gomez [S03] assigned to Show SH02 (Starlight Stunt Show)
+
+====================================================================================
+PART 6 - Managing the park
+====================================================================================
+Registered Ride R01 (Thunder Loop) in Sunny Bay Park
+Registered Show SH01 (Starlight Stunt Show) in Sunny Bay Park
+Registered Ride R02 (River Carousel) in Sunny Bay Park
+Trying to register a second ride that reuses an identifier:
+Cannot register Copy Cat Coaster - identifier R01 is already in use
+Operator Sam Patel [S01] assigned to Ride R01 (Thunder Loop)
+Operator Rita Gomez [S03] assigned to Show SH01 (Starlight Stunt Show)
+Operator Tom Baker [S04] assigned to Ride R02 (River Carousel)
+Alice Moreau joined the line at Ride R01 (Thunder Loop) (position 1 in the queue)
+Ben Okafor joined the line at Ride R01 (Thunder Loop) (position 2 in the queue)
+Cycle requested at Ride R01 (Thunder Loop)
+   Ride R01 (Thunder Loop) takes Alice Moreau [V01] from the front of the line
+   served: Alice Moreau [V01] - record 1 in the history of Ride R01 (Thunder Loop)
+   Ride R01 (Thunder Loop) takes Ben Okafor [V02] from the front of the line
+   served: Ben Okafor [V02] - record 2 in the history of Ride R01 (Thunder Loop)
+   cycle complete at Ride R01 (Thunder Loop) - 2 visitor(s) admitted, 0 still waiting, cycles run today: 1
+Alice Moreau joined the line at Show SH01 (Starlight Stunt Show) (position 1 in the queue)
+Chloe Tanaka joined the line at Show SH01 (Starlight Stunt Show) (position 2 in the queue)
+Cycle requested at Show SH01 (Starlight Stunt Show)
+   Show SH01 (Starlight Stunt Show) takes Alice Moreau [V01] from the front of the line
+   served: Alice Moreau [V01] - record 1 in the history of Show SH01 (Starlight Stunt Show)
+   Show SH01 (Starlight Stunt Show) takes Chloe Tanaka [V03] from the front of the line
+   served: Chloe Tanaka [V03] - record 2 in the history of Show SH01 (Starlight Stunt Show)
+   cycle complete at Show SH01 (Starlight Stunt Show) - 2 visitor(s) admitted, 0 still waiting, cycles run today: 1
+Ben Okafor joined the line at Ride R02 (River Carousel) (position 1 in the queue)
+Cycle requested at Ride R02 (River Carousel)
+   Ride R02 (River Carousel) takes Ben Okafor [V02] from the front of the line
+   served: Ben Okafor [V02] - record 1 in the history of Ride R02 (River Carousel)
+   cycle complete at Ride R02 (River Carousel) - 1 visitor(s) admitted, 0 still waiting, cycles run today: 1
+Looking attractions up by identifier:
+Lookup SH01: found Starlight Stunt Show (2 seats served so far)
+Lookup R99: no attraction with that identifier in Sunny Bay Park
+Park report for Sunny Bay Park (3 attraction(s)):
+   SH01 Starlight Stunt Show seats served   2 | cycles  1 | waiting  0
+   R01  Thunder Loop         seats served   2 | cycles  1 | waiting  0
+   R02  River Carousel       seats served   1 | cycles  1 | waiting  0
+   total seats served: 5
+   distinct visitors admitted: 3
+   park-wide served counter: 5
+Distinct visitors across the park: 3 (Ben rode twice and Alice visited two attractions, but each person counts once)
+
+====================================================================================
+PART 7 - Backing up and restoring the park
+====================================================================================
+Registered Ride R01 (Thunder Loop) in Sunny Bay Park
+Registered Show SH01 (Starlight Stunt Show) in Sunny Bay Park
+Operator Sam Patel [S01] assigned to Ride R01 (Thunder Loop)
+Operator Rita Gomez [S03] assigned to Show SH01 (Starlight Stunt Show)
+Alice Moreau joined the line at Ride R01 (Thunder Loop) (position 1 in the queue)
+Ben Okafor joined the line at Ride R01 (Thunder Loop) (position 2 in the queue)
+Chloe Tanaka joined the line at Ride R01 (Thunder Loop) (position 3 in the queue)
+Diego Ruiz joined the line at Ride R01 (Thunder Loop) (position 4 in the queue)
+Ella Novak joined the line at Ride R01 (Thunder Loop) (position 5 in the queue)
+Cycle requested at Ride R01 (Thunder Loop)
+   Ride R01 (Thunder Loop) takes Alice Moreau [V01] from the front of the line
+   served: Alice Moreau [V01] - record 1 in the history of Ride R01 (Thunder Loop)
+   Ride R01 (Thunder Loop) takes Ben Okafor [V02] from the front of the line
+   served: Ben Okafor [V02] - record 2 in the history of Ride R01 (Thunder Loop)
+   cycle complete at Ride R01 (Thunder Loop) - 2 visitor(s) admitted, 3 still waiting, cycles run today: 1
+Cycle requested at Ride R01 (Thunder Loop)
+   Ride R01 (Thunder Loop) takes Chloe Tanaka [V03] from the front of the line
+   served: Chloe Tanaka [V03] - record 3 in the history of Ride R01 (Thunder Loop)
+   Ride R01 (Thunder Loop) takes Diego Ruiz [V04] from the front of the line
+   served: Diego Ruiz [V04] - record 4 in the history of Ride R01 (Thunder Loop)
+   cycle complete at Ride R01 (Thunder Loop) - 2 visitor(s) admitted, 1 still waiting, cycles run today: 2
+Farid Haddad joined the line at Show SH01 (Starlight Stunt Show) (position 1 in the queue)
+Cycle requested at Show SH01 (Starlight Stunt Show)
+   Show SH01 (Starlight Stunt Show) takes Farid Haddad [V06] from the front of the line
+   served: Farid Haddad [V06] - record 1 in the history of Show SH01 (Starlight Stunt Show)
+   cycle complete at Show SH01 (Starlight Stunt Show) - 1 visitor(s) admitted, 0 still waiting, cycles run today: 1
+The park before the backup:
+Park report for Sunny Bay Park (2 attraction(s)):
+   SH01 Starlight Stunt Show seats served   1 | cycles  1 | waiting  0
+   R01  Thunder Loop         seats served   4 | cycles  2 | waiting  1
+   total seats served: 5
+   distinct visitors admitted: 5
+   park-wide served counter: 5
+Backup written: C:\Users\WKJ\Doubao\chats\2026-12-03\new-chat-1\A2-icy\park-backup.csv
+Save reported success: true
+Loading the backup into a brand new park:
+Registered Show SH01 (Starlight Stunt Show) in Sunny Bay Park
+Registered Ride R01 (Thunder Loop) in Sunny Bay Park
+Operator Rita Gomez [S03] assigned to Show SH01 (Starlight Stunt Show)
+Operator Sam Patel [S01] assigned to Ride R01 (Thunder Loop)
+Restore finished: 2 attraction(s), 1 waiting visitor(s), 5 history record(s), 0 line(s) skipped
+Park report for Sunny Bay Park (2 attraction(s)):
+   SH01 Starlight Stunt Show seats served   1 | cycles  1 | waiting  0
+   R01  Thunder Loop         seats served   4 | cycles  2 | waiting  1
+   total seats served: 5
+   distinct visitors admitted: 5
+   park-wide served counter: 5
+Comparing the original park with the restored park:
+   SH01: waiting 0/0, history 1/1, cycles 1/1, operator Rita Gomez -> MATCH
+   R01: waiting 1/1, history 4/4, cycles 2/2, operator Sam Patel -> MATCH
+Seats served before the backup: 5, after the restore: 5
+Now a file that does not exist:
+Restore: file "park-backup-missing.csv" does not exist - starting with an empty park
+Now a damaged file:
+Damaged backup written to park-backup-damaged.csv
+Registered Ride R99 (Broken Ride) in Broken Bay Park
+Restore: skipping line 4 - attraction record needs 7 fields but has 4 [ATTRACTION,RIDE,R98,Not Enough Fields]
+Restore: skipping line 5 - For input string: "unknown" [STAFF,S99,Missing Age,unknown,Ride Operator]
+Restore: skipping line 9 - unknown record type "NONSENSE" [NONSENSE,this,line,makes,no,sense]
+Registered Show SH99 (Damaged Show) in Broken Bay Park
+Restore: skipping record - For input string: "twenty" [WAITING,R99,V90,Test Visitor,twenty,Day Pass]
+Restore: skipping record - unknown attraction id "R77" [WAITING,R77,V91,Ghost Visitor,30,Day Pass]
+Restore finished: 2 attraction(s), 0 waiting visitor(s), 1 history record(s), 5 line(s) skipped
+Recovered from the damaged file: 2 attraction(s), 5 line(s) skipped
+Park report for Broken Bay Park (2 attraction(s)):
+   R99  Broken Ride          seats served   1 | cycles  1 | waiting  0
+   SH99 Damaged Show         seats served   0 | cycles  0 | waiting  0
+   total seats served: 1
+   distinct visitors admitted: 1
+   park-wide served counter: 1
+
+====================================================================================
+PART 8 - Running the park concurrently
+====================================================================================
+Registered Ride R01 (Thunder Loop) in Riverside Park
+Registered Show SH01 (Starlight Stunt Show) in Riverside Park
+Operator Sam Patel [S01] assigned to Ride R01 (Thunder Loop)
+Operator Rita Gomez [S03] assigned to Show SH01 (Starlight Stunt Show)
+Visitor 1 joined the line at Ride R01 (Thunder Loop) (position 1 in the queue)
+Visitor 2 joined the line at Ride R01 (Thunder Loop) (position 2 in the queue)
+Visitor 3 joined the line at Ride R01 (Thunder Loop) (position 3 in the queue)
+Visitor 4 joined the line at Ride R01 (Thunder Loop) (position 4 in the queue)
+Visitor 5 joined the line at Ride R01 (Thunder Loop) (position 5 in the queue)
+Visitor 6 joined the line at Ride R01 (Thunder Loop) (position 6 in the queue)
+Visitor 7 joined the line at Ride R01 (Thunder Loop) (position 7 in the queue)
+Visitor 8 joined the line at Ride R01 (Thunder Loop) (position 8 in the queue)
+Visitor 9 joined the line at Ride R01 (Thunder Loop) (position 9 in the queue)
+Park-wide total before the concurrent run: 0
+[pool-1-thread-2] started 3 cycle(s) at Show SH01 (Starlight Stunt Show)
+Cycle requested at Show SH01 (Starlight Stunt Show)
+   cycle complete at Show SH01 (Starlight Stunt Show) - 0 visitor(s) admitted, 0 still waiting, cycles run today: 1
+[pool-1-thread-1] started 3 cycle(s) at Ride R01 (Thunder Loop)
+Cycle requested at Ride R01 (Thunder Loop)
+   Ride R01 (Thunder Loop) takes Visitor 1 [V1] from the front of the line
+   served: Visitor 1 [V1] - record 1 in the history of Ride R01 (Thunder Loop)
+   Ride R01 (Thunder Loop) takes Visitor 2 [V2] from the front of the line
+   served: Visitor 2 [V2] - record 2 in the history of Ride R01 (Thunder Loop)
+   Ride R01 (Thunder Loop) takes Visitor 3 [V3] from the front of the line
+   served: Visitor 3 [V3] - record 3 in the history of Ride R01 (Thunder Loop)
+   cycle complete at Ride R01 (Thunder Loop) - 3 visitor(s) admitted, 6 still waiting, cycles run today: 1
+Cycle requested at Ride R01 (Thunder Loop)
+Cycle requested at Show SH01 (Starlight Stunt Show)
+   cycle complete at Show SH01 (Starlight Stunt Show) - 0 visitor(s) admitted, 0 still waiting, cycles run today: 2
+   Ride R01 (Thunder Loop) takes Visitor 4 [V4] from the front of the line
+   served: Visitor 4 [V4] - record 4 in the history of Ride R01 (Thunder Loop)
+   Ride R01 (Thunder Loop) takes Visitor 5 [V5] from the front of the line
+   served: Visitor 5 [V5] - record 5 in the history of Ride R01 (Thunder Loop)
+   Ride R01 (Thunder Loop) takes Visitor 6 [V6] from the front of the line
+   served: Visitor 6 [V6] - record 6 in the history of Ride R01 (Thunder Loop)
+   cycle complete at Ride R01 (Thunder Loop) - 3 visitor(s) admitted, 3 still waiting, cycles run today: 2
+Cycle requested at Show SH01 (Starlight Stunt Show)
+   cycle complete at Show SH01 (Starlight Stunt Show) - 0 visitor(s) admitted, 0 still waiting, cycles run today: 3
+Cycle requested at Ride R01 (Thunder Loop)
+   Ride R01 (Thunder Loop) takes Visitor 7 [V7] from the front of the line
+   served: Visitor 7 [V7] - record 7 in the history of Ride R01 (Thunder Loop)
+   Ride R01 (Thunder Loop) takes Visitor 8 [V8] from the front of the line
+   served: Visitor 8 [V8] - record 8 in the history of Ride R01 (Thunder Loop)
+   Ride R01 (Thunder Loop) takes Visitor 9 [V9] from the front of the line
+   served: Visitor 9 [V9] - record 9 in the history of Ride R01 (Thunder Loop)
+   cycle complete at Ride R01 (Thunder Loop) - 3 visitor(s) admitted, 0 still waiting, cycles run today: 3
+[pool-1-thread-2] finished at Show SH01 (Starlight Stunt Show)
+[pool-1-thread-1] finished at Ride R01 (Thunder Loop)
+Park-wide total after the concurrent run: 9
+Cross-check, sum of the seats served: 9
+Visitors still waiting at the coaster: 0
+Show cycles run: 3, show seats served: 0
+Park report for Riverside Park (2 attraction(s)):
+   SH01 Starlight Stunt Show seats served   0 | cycles  3 | waiting  0
+   R01  Thunder Loop         seats served   9 | cycles  3 | waiting  0
+   total seats served: 9
+   distinct visitors admitted: 9
+   park-wide served counter: 9
+
+====================================================================================
+End of the simulation
+====================================================================================
