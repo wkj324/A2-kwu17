@@ -1,0 +1,12 @@
+# PROG2004 A2 park backup - one record per line, comma separated
+PARK,Sunny Bay Park
+ATTRACTION,SHOW,SH01,Starlight Stunt Show,30,S03,1
+STAFF,S03,Rita Gomez,27,Show Performer
+HISTORY,SH01,V06,Farid Haddad,44,Day Pass
+ATTRACTION,RIDE,R01,Thunder Loop,2,S01,2
+STAFF,S01,Sam Patel,34,Ride Operator
+WAITING,R01,V05,Ella Novak,52,Day Pass
+HISTORY,R01,V01,Alice Moreau,28,Season Pass
+HISTORY,R01,V02,Ben Okafor,19,Day Pass
+HISTORY,R01,V03,Chloe Tanaka,35,Day Pass
+HISTORY,R01,V04,Diego Ruiz,19,Day Pass

@@ -1,0 +1,10 @@
+# a deliberately damaged backup
+PARK,Broken Bay Park
+ATTRACTION,RIDE,R99,Broken Ride,3,-,1
+ATTRACTION,RIDE,R98,Not Enough Fields
+STAFF,S99,Missing Age,unknown,Ride Operator
+WAITING,R99,V90,Test Visitor,twenty,Day Pass
+WAITING,R77,V91,Ghost Visitor,30,Day Pass
+HISTORY,R99,V92,Good Visitor,25,Day Pass
+NONSENSE,this,line,makes,no,sense
+ATTRACTION,SHOW,SH99,Damaged Show,20,-,0
